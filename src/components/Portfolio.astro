@@ -1,62 +1,140 @@
 ---
-const projects = [
+interface PortfolioProject {
+  id: string;
+  title: string;
+  category: 'web' | 'design';
+  description: string;
+  tech: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+}
+
+const projects: PortfolioProject[] = [
   {
     id: 'PRJ-01',
-    title: 'Landing Page Bali.Tour',
+    title: 'Chat Room Realtime',
     category: 'web',
-    description: 'Website pariwisata Bali dengan desain modern dan responsif.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Aplikasi web percakapan realtime bertema gelap untuk diskusi interaktif antarpengguna.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://chat-room-swart-theta.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/Chat-Room',
   },
   {
     id: 'PRJ-02',
-    title: 'The Parfume',
+    title: 'Nusafone Web Platform',
     category: 'web',
-    description: 'Situs web e-commerce untuk produk parfum premium.',
-    tech: ['HTML', 'CSS', 'Tailwind'],
+    description: 'Antarmuka platform web Nusafone dengan arsitektur komponen modern, validasi Zod, dan Zustand.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+    liveUrl: 'https://frontend-nusafone.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/Frontend-Nusafone',
   },
   {
     id: 'PRJ-03',
-    title: 'Sabun Kallos',
+    title: 'SchoolRent API & Docs',
     category: 'web',
-    description: 'Website e-commerce produk sabun skincare.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Layanan REST API peminjaman fasilitas sekolah yang aktif beserta dokumentasi Swagger interaktif.',
+    tech: ['NestJS', 'TypeScript', 'REST API', 'Swagger'],
+    liveUrl: 'https://school-rent.vercel.app/api/docs',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/School-Rent-Backend',
   },
   {
     id: 'PRJ-04',
-    title: 'SMK MQ Landing Page',
-    category: 'design',
-    description: 'Desain landing page untuk SMK Madinatul Quran.',
-    tech: ['Figma', 'UI/UX'],
+    title: 'Travel Destination Web',
+    category: 'web',
+    description: 'Aplikasi web eksplorasi destinasi wisata & travel interaktif berbasis Single Page Application.',
+    tech: ['Vue 3', 'Vite', 'Vue Router', 'Tailwind CSS'],
+    liveUrl: 'https://uas-collaborate.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/UAS-Collaborate',
   },
   {
     id: 'PRJ-05',
-    title: 'Nostalgic Game Retro',
-    category: 'design',
-    description: 'Desain e-commerce untuk game retro dan nostalgia.',
-    tech: ['Figma', 'UI/UX'],
+    title: 'Lumiere — The Parfume',
+    category: 'web',
+    description: 'Situs web e-commerce & katalog produk parfum premium Lumiere dengan tampilan visual elegan.',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    liveUrl: 'https://the-parfume.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/The-Parfume',
   },
   {
     id: 'PRJ-06',
+    title: 'SMK Madinatul Quran Web',
+    category: 'web',
+    description: 'Website informasi profil sekolah, program pendidikan, dan rincian biaya SMK Madinatul Quran.',
+    tech: ['HTML5', 'CSS3', 'Responsive Web'],
+    liveUrl: 'https://project-rpl-hilmi.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/Project-RPL-Hilmi',
+  },
+  {
+    id: 'PRJ-07',
+    title: 'Perpustakaan Digital Vue',
+    category: 'web',
+    description: 'Aplikasi web katalog dan manajemen koleksi buku perpustakaan berbasis komponen reaktif Vue.',
+    tech: ['Vue.js', 'Vite', 'JavaScript', 'CSS3'],
+    liveUrl: 'https://tugas-vue-js-perpustakaan.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/tugas-vue-js',
+  },
+  {
+    id: 'PRJ-08',
+    title: 'Green Land Plant Shop',
+    category: 'web',
+    description: 'Landing page toko tanaman hias Green Land dengan katalog produk bernuansa bersih dan modern.',
+    tech: ['HTML5', 'CSS3', 'Web Layout'],
+    liveUrl: 'https://projek-hilmi-ke-dua.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/plantshop',
+  },
+  {
+    id: 'PRJ-09',
+    title: 'Wisata Bogor Timur',
+    category: 'web',
+    description: 'Website informasi kawasan, profil wilayah, dan potensi destinasi daerah Bogor Timur.',
+    tech: ['HTML5', 'CSS3', 'Static Web'],
+    liveUrl: 'https://projek-hilmi.vercel.app',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/bogorTimur',
+  },
+  {
+    id: 'PRJ-10',
+    title: 'SMK MQ Landing Page',
+    category: 'design',
+    description: 'Eksplorasi desain antarmuka landing page modern untuk institusi SMK Madinatul Quran.',
+    tech: ['Figma', 'UI/UX'],
+  },
+  {
+    id: 'PRJ-11',
+    title: 'Nostalgic Game Retro',
+    category: 'design',
+    description: 'Konsep desain platform e-commerce untuk koleksi konsol serta game retro klasik.',
+    tech: ['Figma', 'UI/UX'],
+  },
+  {
+    id: 'PRJ-12',
     title: 'Bukalapak Redesign',
     category: 'design',
-    description: 'Redesign tampilan e-commerce Bukalapak.',
+    description: 'Studi kasus redesign tampilan antarmuka pengguna aplikasi e-commerce Bukalapak.',
     tech: ['Figma', 'UI/UX'],
   },
 ];
+
+const webCount = projects.filter((p) => p.category === 'web').length;
+const designCount = projects.filter((p) => p.category === 'design').length;
+
+function formatHostname(url?: string): string {
+  if (!url) return '';
+  return url.replace(/^https?:\/\//, '');
+}
 ---
 
 <section id="portfolio" class="relative overflow-hidden">
   <!-- Chanhdai Section Header Bar -->
   <div class="border-b border-[#262626] px-6 py-3 flex items-center justify-between text-xs font-mono text-[#525252] bg-[#0a0a0a]">
     <span>SEC // 06 &mdash; SELECTED WORKS</span>
-    <span>[ PROJECTS_REGISTRY ]</span>
+    <span>[ PROJECTS_REGISTRY // VERCEL_DEPLOYMENTS ]</span>
   </div>
 
   <!-- JackieZhang Kinetic Scroll Marquee Background -->
   <div class="pointer-events-none select-none overflow-hidden py-4 border-b border-[#262626]/60 bg-[#0d0d0d]">
     <div class="scroll-marquee-track whitespace-nowrap font-display text-3xl sm:text-5xl font-black tracking-widest text-[#1a1a1a] uppercase" data-marquee-speed="0.22">
-      <span>SELECTED PORTFOLIO &bull; WEB DEVELOPMENT &bull; UI/UX DESIGN &bull; </span>
-      <span>SELECTED PORTFOLIO &bull; WEB DEVELOPMENT &bull; UI/UX DESIGN &bull; </span>
+      <span>SELECTED PORTFOLIO &bull; LIVE VERCEL DEPLOYMENTS &bull; UI/UX DESIGN &bull; </span>
+      <span>SELECTED PORTFOLIO &bull; LIVE VERCEL DEPLOYMENTS &bull; UI/UX DESIGN &bull; </span>
     </div>
   </div>
 
@@ -70,53 +148,156 @@ const projects = [
         <h2 class="text-4xl lg:text-5xl font-black text-[#e5e5e5]">Port<span class="text-[#a3a3a3]">folio</span></h2>
       </div>
 
-      <!-- Filter Tabs with Metalab Roll Effect -->
+      <!-- Filter Tabs -->
       <div class="inline-flex items-center p-1 rounded-full border border-[#262626] bg-[#111111]/90 self-start sm:self-auto">
-        <button class="filter-btn active px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="all">All</button>
-        <button class="filter-btn px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="web">Web Dev</button>
-        <button class="filter-btn px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="design">Design</button>
+        <button class="filter-btn active px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="all">
+          All ({projects.length})
+        </button>
+        <button class="filter-btn px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="web">
+          Web &bull; Vercel ({webCount})
+        </button>
+        <button class="filter-btn px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="design">
+          Design ({designCount})
+        </button>
       </div>
     </div>
 
     <!-- Chanhdai Bento Grid for Projects -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="portfolio-grid">
-      {projects.map((project, i) => (
-        <div
-          class="portfolio-card spotlight-card group relative rounded-2xl border border-[#262626] bg-[#111111]/80 overflow-hidden hover:border-[#a3a3a3]/50 hover:shadow-[0_0_40px_#a3a3a314] transition-all duration-500 reveal velocity-skew"
-          data-category={project.category}
-          style={`--reveal-delay: ${i * 70}ms;`}
-        >
-          <!-- Top Card Technical Bar -->
-          <div class="px-5 py-2.5 border-b border-[#262626] bg-[#0a0a0a]/80 flex items-center justify-between text-[11px] font-mono text-[#525252]">
-            <span>{project.id}</span>
-            <span class="uppercase text-[#a3a3a3]">{project.category}</span>
-          </div>
+      {projects.map((project, i) => {
+        const isLiveWeb = project.category === 'web' && Boolean(project.liveUrl);
+        const hostLabel = formatHostname(project.liveUrl);
 
-          <div class="aspect-video dot-matrix-bg bg-gradient-to-br from-[#161616] to-[#0a0a0a] flex items-center justify-center relative overflow-hidden border-b border-[#262626]">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
-            <span class="text-7xl font-black font-display text-[#222222] group-hover:text-[#a3a3a3]/30 transition-all duration-500 group-hover:scale-110 transform select-none">
-              {project.title.charAt(0)}
-            </span>
+        return (
+          <article
+            class="portfolio-card spotlight-card group relative rounded-2xl border border-[#262626] bg-[#111111]/80 overflow-hidden hover:border-[#a3a3a3]/60 hover:shadow-[0_0_40px_#a3a3a314] transition-all duration-500 flex flex-col justify-between reveal velocity-skew"
+            data-category={project.category}
+            style={`--reveal-delay: ${(i % 3) * 70}ms;`}
+          >
+            <div>
+              <!-- Top Card Technical Bar -->
+              <div class="px-5 py-2.5 border-b border-[#262626] bg-[#0a0a0a]/90 flex items-center justify-between text-[11px] font-mono">
+                <span class="text-[#737373]">{project.id}</span>
+                {isLiveWeb ? (
+                  <span class="inline-flex items-center gap-1.5 text-[#e5e5e5]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#e5e5e5] shadow-[0_0_6px_#ffffff]"></span>
+                    <span>LIVE &bull; VERCEL</span>
+                  </span>
+                ) : (
+                  <span class="uppercase text-[#8a8a8a]">UI/UX DESIGN</span>
+                )}
+              </div>
 
-            <!-- Guglieri Hover Corner Arrow Badge -->
-            <div class="absolute bottom-3 right-3 w-9 h-9 rounded-full border border-[#262626] bg-[#111111]/90 flex items-center justify-center text-[#a3a3a3] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-              <svg class="w-4 h-4 -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <!-- Preview Stage (Clickable to Vercel for Web Projects, Non-Link for Design) -->
+              {isLiveWeb ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="aspect-[16/9] dot-matrix-bg bg-gradient-to-br from-[#161616] to-[#0a0a0a] flex flex-col justify-between p-4 relative overflow-hidden border-b border-[#262626] block"
+                  aria-label={`Kunjungi website live ${project.title} di Vercel`}
+                >
+                  <!-- Mini Browser Address Bar Pill -->
+                  <div class="relative z-10 flex items-center justify-between gap-2 px-3 py-1 rounded-full bg-[#0a0a0a]/85 border border-[#262626] group-hover:border-[#525252] transition-colors">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <svg class="w-2.5 h-2.5 text-[#e5e5e5] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L2 21h20L12 2z" />
+                      </svg>
+                      <span class="font-mono text-[10px] text-[#a3a3a3] group-hover:text-[#e5e5e5] truncate transition-colors">
+                        {hostLabel}
+                      </span>
+                    </div>
+                    <span class="font-mono text-[10px] text-[#737373] group-hover:text-white shrink-0">&nearr;</span>
+                  </div>
+
+                  <!-- Center Monogram Watermark -->
+                  <span class="pointer-events-none absolute inset-0 flex items-center justify-center text-7xl font-black font-display text-[#202020] group-hover:text-[#a3a3a3]/25 transition-all duration-500 group-hover:scale-110 select-none">
+                    {project.title.charAt(0)}
+                  </span>
+
+                  <!-- Bottom Right Visit Pill -->
+                  <div class="relative z-10 flex justify-end">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#333333] bg-[#111111]/95 text-[11px] font-mono text-[#e5e5e5] opacity-85 group-hover:opacity-100 group-hover:border-[#e5e5e5] group-hover:bg-[#e5e5e5] group-hover:text-[#0a0a0a] font-semibold transition-all duration-300">
+                      <span>Visit Site</span>
+                      <span>&nearr;</span>
+                    </span>
+                  </div>
+                </a>
+              ) : (
+                <div class="aspect-[16/9] dot-matrix-bg bg-gradient-to-br from-[#161616] to-[#0a0a0a] flex items-center justify-center relative overflow-hidden border-b border-[#262626]">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
+                  <span class="text-7xl font-black font-display text-[#222222] group-hover:text-[#a3a3a3]/30 transition-all duration-500 group-hover:scale-105 select-none">
+                    {project.title.charAt(0)}
+                  </span>
+                  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full border border-[#262626] bg-[#0e0e0e]/90 text-[10px] font-mono text-[#737373]">
+                    FIGMA DESIGN
+                  </span>
+                </div>
+              )}
+
+              <!-- Card Text Body -->
+              <div class="p-5 sm:p-6 pb-4 relative z-10">
+                <div class="flex items-start justify-between gap-2">
+                  {isLiveWeb ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-lg font-bold text-[#e5e5e5] group-hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    <h3 class="text-lg font-bold text-[#e5e5e5] group-hover:text-white transition-colors">
+                      {project.title}
+                    </h3>
+                  )}
+                </div>
+                <p class="text-sm text-[#a3a3a3] mt-2 leading-relaxed">{project.description}</p>
+              </div>
             </div>
-          </div>
 
-          <div class="p-6 relative z-10">
-            <h3 class="text-lg font-bold text-[#e5e5e5] group-hover:text-white transition-colors">{project.title}</h3>
-            <p class="text-sm text-[#a3a3a3] mt-2 leading-relaxed">{project.description}</p>
-            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[#262626]/60">
-              {project.tech.map((t) => (
-                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#0a0a0a] text-[#a3a3a3] border border-[#262626]">{t}</span>
-              ))}
+            <!-- Card Footer: Tech Stack + Action Links -->
+            <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-[#262626]/60 relative z-10 flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex flex-wrap gap-1.5">
+                {project.tech.map((t) => (
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0a0a0a] text-[#a3a3a3] border border-[#262626]">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {isLiveWeb && (
+                <div class="flex items-center gap-1.5 ml-auto">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="w-7 h-7 rounded-lg border border-[#262626] bg-[#0a0a0a] hover:border-[#a3a3a3] text-[#8a8a8a] hover:text-white flex items-center justify-center transition-colors"
+                      title="Lihat Source Code di GitHub"
+                      aria-label={`Source code ${project.title} di GitHub`}
+                    >
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  )}
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#333333] bg-[#161616] hover:border-[#e5e5e5] hover:bg-[#e5e5e5] text-[11px] font-mono text-[#e5e5e5] hover:text-[#0a0a0a] font-medium transition-all"
+                  >
+                    <span>Live</span>
+                    <span>&nearr;</span>
+                  </a>
+                </div>
+              )}
             </div>
-          </div>
-        </div>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -134,12 +315,13 @@ const projects = [
       cards.forEach((card) => {
         const el = card as HTMLElement;
         if (filter === 'all' || el.dataset.category === filter) {
-          el.style.display = 'block';
+          el.style.display = 'flex';
           el.style.opacity = '0';
           el.style.filter = 'blur(8px)';
           el.style.transform = 'translateY(20px) scale(0.96)';
           setTimeout(() => {
-            el.style.transition = 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.transition =
+              'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
             el.style.opacity = '1';
             el.style.filter = 'blur(0px)';
             el.style.transform = 'translateY(0) scale(1)';
@@ -148,7 +330,9 @@ const projects = [
           el.style.opacity = '0';
           el.style.filter = 'blur(8px)';
           el.style.transform = 'translateY(16px) scale(0.96)';
-          setTimeout(() => { el.style.display = 'none'; }, 300);
+          setTimeout(() => {
+            el.style.display = 'none';
+          }, 300);
         }
       });
     });

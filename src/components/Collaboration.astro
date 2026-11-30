@@ -5,17 +5,20 @@ interface Collaborator {
   avatar: string;
   profileUrl: string;
   role: string;
-  commits?: number;
+  commits: number;
 }
 
 interface CollabProject {
   code: string;
   year: string;
+  category: string;
+  branch: string;
   repoName: string;
   repoFullName: string;
   repoUrl: string;
   title: string;
   scope: string;
+  hilmiCommits: number;
   description: string;
   tech: string[];
   featured?: boolean;
@@ -26,13 +29,16 @@ const collabProjects: CollabProject[] = [
   {
     code: 'CLB-01',
     year: '2026',
+    category: 'Web Portal',
+    branch: 'master',
     repoName: 'vokasi_lp',
     repoFullName: 'Hilmi-Vaskrona/vokasi_lp',
     repoUrl: 'https://github.com/Hilmi-Vaskrona/vokasi_lp',
     title: 'Vokasi Landing Page & Web Portal',
-    scope: 'Team Collaboration • 5 Contributors',
+    scope: 'Team Squad • 5 Devs',
+    hilmiCommits: 24,
     description:
-      'Kolaborasi tim membangun portal dan landing page interaktif berbasis React & TypeScript dengan animasi transisi modern, editor konten kaya (CKEditor), serta manajemen data asinkron menggunakan TanStack Query.',
+      'Kolaborasi tim membangun portal dan landing page interaktif berbasis React & TypeScript dengan animasi GSAP/Framer Motion, editor konten CKEditor, serta manajemen data TanStack Query.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Framer Motion', 'TanStack Query'],
     featured: true,
     collaborators: [
@@ -41,7 +47,7 @@ const collabProjects: CollabProject[] = [
         name: 'Karunia Ibrahim',
         avatar: 'https://avatars.githubusercontent.com/u/149747893?v=4',
         profileUrl: 'https://github.com/Krunia101',
-        role: 'Collaborator',
+        role: 'Frontend Dev',
         commits: 37,
       },
       {
@@ -49,7 +55,7 @@ const collabProjects: CollabProject[] = [
         name: 'Daffa Hafizh Firdaus',
         avatar: 'https://avatars.githubusercontent.com/u/147905588?v=4',
         profileUrl: 'https://github.com/sicoding1120',
-        role: 'Collaborator',
+        role: 'Frontend Dev',
         commits: 24,
       },
       {
@@ -57,7 +63,7 @@ const collabProjects: CollabProject[] = [
         name: 'Ahfary',
         avatar: 'https://avatars.githubusercontent.com/u/145752722?v=4',
         profileUrl: 'https://github.com/ahfary',
-        role: 'Collaborator',
+        role: 'Contributor',
         commits: 7,
       },
       {
@@ -65,7 +71,7 @@ const collabProjects: CollabProject[] = [
         name: 'M. Hardiansyah',
         avatar: 'https://avatars.githubusercontent.com/u/149748253?v=4',
         profileUrl: 'https://github.com/mhardiansyah',
-        role: 'Collaborator',
+        role: 'Contributor',
         commits: 3,
       },
     ],
@@ -73,13 +79,16 @@ const collabProjects: CollabProject[] = [
   {
     code: 'CLB-02',
     year: '2026',
+    category: 'Next.js App',
+    branch: 'main',
     repoName: 'Frontend-Nusafone',
     repoFullName: 'Hilmi-Vaskrona/Frontend-Nusafone',
     repoUrl: 'https://github.com/Hilmi-Vaskrona/Frontend-Nusafone',
-    title: 'Nusafone Frontend Web Platform',
-    scope: 'Pair Collaboration • Frontend',
+    title: 'Nusafone Frontend Platform',
+    scope: 'Pair Collab • Frontend',
+    hilmiCommits: 1,
     description:
-      'Pengembangan bersama antarmuka aplikasi web Nusafone menggunakan Next.js dan TypeScript, dilengkapi validasi form terstruktur (Zod + React Hook Form) serta state management ringan berbasis Zustand.',
+      'Pengembangan bersama antarmuka platform web Nusafone menggunakan Next.js & TypeScript dengan validasi skema Zod serta state management Zustand.',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Zod'],
     collaborators: [
       {
@@ -87,7 +96,7 @@ const collabProjects: CollabProject[] = [
         name: 'Hamzah Ahmad',
         avatar: 'https://avatars.githubusercontent.com/u/186898142?v=4',
         profileUrl: 'https://github.com/Hamzahzahh09',
-        role: 'Frontend Collaborator',
+        role: 'Frontend Partner',
         commits: 2,
       },
     ],
@@ -95,13 +104,16 @@ const collabProjects: CollabProject[] = [
   {
     code: 'CLB-03',
     year: '2025',
+    category: 'Vue 3 Web',
+    branch: 'master',
     repoName: 'UAS-Collaborate',
     repoFullName: 'Hilmi-Vaskrona/UAS-Collaborate',
     repoUrl: 'https://github.com/Hilmi-Vaskrona/UAS-Collaborate',
     title: 'Travel Project Collaboration',
-    scope: 'Pair Collaboration • Web App',
+    scope: 'Pair Collab • Web App',
+    hilmiCommits: 8,
     description:
-      'Proyek kolaborasi UAS membangun aplikasi web bertema travel & destinasi wisata yang responsif, cepat, dan interaktif menggunakan ekosistem Vue 3, Vue Router, Swiper, dan Tailwind CSS.',
+      'Proyek kolaborasi UAS membangun aplikasi web destinasi wisata yang responsif dan interaktif menggunakan Vue 3, Vue Router, Swiper, dan Tailwind CSS.',
     tech: ['Vue 3', 'Vite', 'Vue Router', 'Tailwind CSS', 'Swiper'],
     collaborators: [
       {
@@ -109,7 +121,7 @@ const collabProjects: CollabProject[] = [
         name: 'M. Fadlan Mawardi',
         avatar: 'https://avatars.githubusercontent.com/u/187168040?v=4',
         profileUrl: 'https://github.com/fadlanmawardi',
-        role: 'Web Collaborator',
+        role: 'Web Partner',
         commits: 2,
       },
     ],
@@ -117,13 +129,16 @@ const collabProjects: CollabProject[] = [
   {
     code: 'CLB-04',
     year: '2026',
+    category: 'REST API',
+    branch: 'main',
     repoName: 'backend-v',
     repoFullName: 'DilfuAltaf/backend-v',
     repoUrl: 'https://github.com/DilfuAltaf/backend-v',
-    title: 'Modular NestJS REST API Backend',
-    scope: 'Cross-Repo Contribution • Backend',
+    title: 'Modular NestJS REST Backend',
+    scope: 'Cross-Repo • Backend',
+    hilmiCommits: 2,
     description:
-      'Kontribusi kolaboratif lintas repositori pada pengembangan layanan backend RESTful API menggunakan NestJS, TypeORM, autentikasi JWT Passport, rate-limiting, serta dokumentasi endpoint Swagger.',
+      'Kontribusi kolaboratif lintas repositori pada arsitektur backend RESTful API berbasis NestJS, TypeORM, MySQL, autentikasi JWT, dan dokumentasi Swagger.',
     tech: ['NestJS', 'TypeScript', 'TypeORM', 'MySQL', 'JWT', 'Swagger'],
     collaborators: [
       {
@@ -131,7 +146,7 @@ const collabProjects: CollabProject[] = [
         name: 'Dilfu Altaf',
         avatar: 'https://avatars.githubusercontent.com/u/187482236?v=4',
         profileUrl: 'https://github.com/DilfuAltaf',
-        role: 'Repository Owner',
+        role: 'Repo Owner',
         commits: 1,
       },
     ],
@@ -139,11 +154,14 @@ const collabProjects: CollabProject[] = [
   {
     code: 'CLB-05',
     year: '2026',
+    category: 'Mobile App',
+    branch: 'master',
     repoName: 'Project-TCG-Back-Up-an-Data-',
     repoFullName: 'Affan953/Project-TCG-Back-Up-an-Data-',
     repoUrl: 'https://github.com/Affan953/Project-TCG-Back-Up-an-Data-',
-    title: 'Trading Card Game (TCG) Mobile App',
-    scope: 'Cross-Repo Contribution • Mobile',
+    title: 'Trading Card Game (TCG) App',
+    scope: 'Cross-Repo • Mobile',
+    hilmiCommits: 3,
     description:
       'Kolaborasi pengembangan aplikasi mobile bertema Trading Card Game (TCG) lintas perangkat menggunakan Flutter dan Dart bersama rekan satu tim.',
     tech: ['Flutter', 'Dart', 'Mobile UI'],
@@ -153,7 +171,7 @@ const collabProjects: CollabProject[] = [
         name: 'Affan Abdullah',
         avatar: 'https://avatars.githubusercontent.com/u/196159900?v=4',
         profileUrl: 'https://github.com/Affan953',
-        role: 'Repository Owner',
+        role: 'Repo Owner',
         commits: 3,
       },
     ],
@@ -168,6 +186,7 @@ const collaboratorRoster = Array.from(
         person.username,
         {
           ...person,
+          projectCode: project.code,
           projectRepo: project.repoName,
           projectUrl: project.repoUrl,
         },
@@ -199,197 +218,348 @@ const collaboratorRoster = Array.from(
     <span class="corner-plus -top-[5px] -left-[5px]"></span>
     <span class="corner-plus -top-[5px] -right-[5px]"></span>
 
-    <!-- Section Title + Live GitHub Telemetry Summary -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal velocity-skew">
+    <!-- Section Header + Telemetry Strip -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9 reveal velocity-skew">
       <div>
-        <p class="text-xs font-mono text-[#a3a3a3] tracking-[0.3em] uppercase mb-2">Teamwork &amp; Synergy</p>
-        <h2 class="text-4xl lg:text-5xl font-black text-[#e5e5e5]">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-[#262626] bg-[#111111] text-[10px] font-mono text-[#a3a3a3] uppercase tracking-[0.22em] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e5e5e5] animate-pulse"></span>
+          <span>Teamwork &amp; Git Synergy</span>
+        </div>
+        <h2 class="text-4xl lg:text-5xl font-black text-[#e5e5e5] tracking-tight">
           Collaboration <span class="text-[#a3a3a3]">Experience</span>
         </h2>
-        <p class="text-sm text-[#a3a3a3] mt-3 max-w-2xl leading-relaxed">
-          Rekam jejak kolaborasi pengembangan perangkat lunak bersama rekan tim pada berbagai repositori GitHub &mdash; mulai dari portal web, aplikasi Vue &amp; Next.js, layanan REST API NestJS, hingga aplikasi mobile Flutter.
+        <p class="text-sm text-[#a3a3a3] mt-2.5 max-w-2xl leading-relaxed">
+          Jejak kolaborasi nyata bersama rekan pengembang di berbagai repositori GitHub &mdash; mencakup pengembangan portal web tim, aplikasi frontend modern, REST API backend, hingga mobile.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
-        <div class="px-3.5 py-2 rounded-xl border border-[#262626] bg-[#111111]/80 font-mono text-xs text-[#a3a3a3] flex items-center gap-3">
-          <span class="flex items-center gap-1.5 text-[#e5e5e5] font-semibold">
-            <span class="w-2 h-2 rounded-full bg-[#e5e5e5] shadow-[0_0_8px_#e5e5e5]"></span>
-            {collabProjects.length} Shared Repos
-          </span>
-          <span class="text-[#3f3f46]">|</span>
-          <span>{collaboratorRoster.length} Collaborators</span>
+      <!-- Compact Telemetry Stat Pills -->
+      <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+        <div class="grid grid-cols-2 divide-x divide-[#262626] rounded-xl border border-[#262626] bg-[#0e0e0e] overflow-hidden font-mono">
+          <div class="px-4 py-2 text-center">
+            <p class="text-sm font-bold text-[#ffffff] leading-none">{collabProjects.length}</p>
+            <p class="text-[9px] text-[#737373] uppercase tracking-wider mt-1">Repos</p>
+          </div>
+          <div class="px-4 py-2 text-center">
+            <p class="text-sm font-bold text-[#ffffff] leading-none">{collaboratorRoster.length}</p>
+            <p class="text-[9px] text-[#737373] uppercase tracking-wider mt-1">Peers</p>
+          </div>
         </div>
 
         <a
           href="https://github.com/Hilmi-Vaskrona?tab=repositories"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#262626] bg-[#0f0f0f] hover:border-[#a3a3a3] hover:text-[#ffffff] text-xs font-mono text-[#d4d4d4] transition-colors duration-300"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#262626] bg-[#111111] hover:border-[#e5e5e5] hover:bg-[#181818] text-xs font-mono text-[#e5e5e5] transition-all duration-300 group"
         >
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 fill-current text-[#a3a3a3] group-hover:text-white transition-colors" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
           </svg>
           <span>@Hilmi-Vaskrona</span>
-          <span class="text-[#737373]">&nearr;</span>
+          <span class="text-[#737373] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">&nearr;</span>
         </a>
       </div>
     </div>
 
-    <!-- Collaborator Network Roster (All Verified GitHub Peers) -->
-    <div class="mb-10 border border-[#262626] rounded-2xl bg-[#0e0e0e]/90 overflow-hidden reveal velocity-skew">
-      <div class="px-5 py-3 border-b border-[#262626] bg-[#0a0a0a] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#737373]">
-        <span class="uppercase tracking-wider text-[#a3a3a3]">GITHUB COLLABORATOR ROSTER // VERIFIED CONTRIBUTORS</span>
-        <span>CLICK PROFILE TO INSPECT GITHUB</span>
+    <!-- ==============================================================
+         PART 1: INTERACTIVE COLLABORATOR NETWORK MATRIX (8 PEERS)
+         Hovering a peer highlights their project card below & vice-versa
+         ============================================================== -->
+    <div class="relative mb-8 border border-[#262626] rounded-2xl bg-[#0b0b0b] reveal velocity-skew">
+      <span class="corner-plus -top-[5px] -left-[5px]"></span>
+      <span class="corner-plus -top-[5px] -right-[5px]"></span>
+      <span class="corner-plus -bottom-[5px] -left-[5px]"></span>
+      <span class="corner-plus -bottom-[5px] -right-[5px]"></span>
+
+      <!-- Top Console Header -->
+      <div class="px-4 sm:px-5 py-2.5 border-b border-[#262626] bg-[#080808] rounded-t-2xl flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <div class="flex items-center gap-2 text-[#a3a3a3]">
+          <svg class="w-3.5 h-3.5 text-[#e5e5e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="18" cy="6" r="2.5" />
+            <circle cx="12" cy="18" r="2.5" />
+            <path stroke-linecap="round" d="M8.2 7.2L10.8 16M15.8 7.2L13.2 16M8.5 6h7" />
+          </svg>
+          <span class="uppercase tracking-wider font-semibold text-[#d4d4d4]">COLLABORATOR_GRAPH</span>
+          <span class="hidden sm:inline text-[#525252]">// HOVER PEER TO TRACE PROJECT</span>
+        </div>
+        <span class="text-[10px] text-[#737373] px-2 py-0.5 rounded border border-[#222222] bg-[#111111]">
+          {collaboratorRoster.length} VERIFIED GITHUB ACCOUNTS
+        </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-[#0a0a0a] -mr-px -mb-px">
-        {collaboratorRoster.map((person) => (
-          <a
-            href={person.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card group flex items-center gap-3.5 p-4 border-r border-b border-[#262626] bg-[#0e0e0e] hover:bg-[#151515] transition-colors duration-300"
-          >
-            <img
-              src={person.avatar}
-              alt={person.username}
-              loading="lazy"
-              width="42"
-              height="42"
-              class="w-10 h-10 rounded-full border border-[#333333] group-hover:border-[#e5e5e5] object-cover grayscale group-hover:grayscale-0 transition-all duration-300 shrink-0 bg-[#171717]"
-            />
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <p class="text-sm font-bold text-[#e5e5e5] group-hover:text-white truncate transition-colors">
-                  {person.name}
-                </p>
-                <span class="font-mono text-xs text-[#525252] group-hover:text-[#e5e5e5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
-                  &nearr;
-                </span>
-              </div>
-              <p class="text-xs font-mono text-[#a3a3a3] truncate">@{person.username}</p>
-              <p class="text-[10px] font-mono text-[#525252] truncate mt-0.5">repo: {person.projectRepo}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- Collaborative Projects Bento Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {collabProjects.map((project, index) => (
-        <article
-          class={`spotlight-card group rounded-2xl border border-[#262626] bg-[#111111]/60 hover:border-[#a3a3a3]/50 p-6 lg:p-8 flex flex-col justify-between transition-all duration-300 reveal velocity-skew ${
-            project.featured ? 'md:col-span-2 bg-[#121212]/80' : ''
-          }`}
-          style={`--reveal-delay: ${(index % 3) * 80}ms;`}
-        >
-          <div>
-            <!-- Top Project Metadata Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#0a0a0a] border border-[#262626] text-[#e5e5e5] font-semibold">
-                  {project.code}
-                </span>
-                <span class="text-xs font-mono text-[#a3a3a3]">{project.year}</span>
-                <span class="text-[#3f3f46]">&bull;</span>
-                <span class="text-[11px] font-mono text-[#737373] uppercase tracking-wider">{project.scope}</span>
-              </div>
-
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#262626] group-hover:border-[#a3a3a3]/70 text-xs font-mono text-[#d4d4d4] hover:text-white transition-colors"
-                title={`Buka repositori ${project.repoFullName} di GitHub`}
-              >
-                <svg class="w-3.5 h-3.5 fill-current text-[#a3a3a3]" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                <span class="truncate max-w-[210px] sm:max-w-none">{project.repoFullName}</span>
-                <span class="text-[#737373]">&nearr;</span>
-              </a>
-            </div>
-
-            <!-- Project Title & Description -->
-            <h3 class="text-xl lg:text-2xl font-bold text-[#e5e5e5] group-hover:text-white transition-colors mb-2.5">
-              {project.title}
-            </h3>
-            <p class="text-sm text-[#a3a3a3] leading-relaxed mb-5 max-w-3xl">
-              {project.description}
-            </p>
-
-            <!-- Tech Stack Badges -->
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              {project.tech.map((t) => (
-                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-[#0a0a0a] text-[#a3a3a3] border border-[#262626]">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <!-- Collaborators Footer Box -->
-          <div class="pt-4 border-t border-[#262626]/80">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-[#737373]">
-                Collaborated With ({project.collaborators.length})
-              </span>
-              <div class="flex -space-x-2">
-                <img
-                  src="https://avatars.githubusercontent.com/u/188300908?v=4"
-                  alt="Hilmi-Vaskrona"
-                  title="Hilmi-Vaskrona (You)"
-                  loading="lazy"
-                  width="24"
-                  height="24"
-                  class="w-6 h-6 rounded-full border border-[#0a0a0a] ring-1 ring-[#3f3f46] object-cover grayscale"
-                />
-                {project.collaborators.map((c) => (
-                  <img
-                    src={c.avatar}
-                    alt={c.username}
-                    title={`@${c.username}`}
-                    loading="lazy"
-                    width="24"
-                    height="24"
-                    class="w-6 h-6 rounded-full border border-[#0a0a0a] ring-1 ring-[#3f3f46] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              {project.collaborators.map((person) => (
-                <a
-                  href={person.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-full bg-[#0a0a0a] border border-[#262626] hover:border-[#e5e5e5] hover:bg-[#171717] transition-all duration-200 group/chip"
-                >
+      <!-- Hairline 4x2 Collaborator Cards -->
+      <div class="overflow-hidden rounded-b-2xl bg-[#0c0c0c]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 -mr-px -mb-px">
+          {collaboratorRoster.map((person) => (
+            <a
+              href={person.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-collab-peer={person.username}
+              data-collab-target-project={person.projectCode}
+              class="collab-peer-card spotlight-card group relative flex items-center gap-3.5 p-3.5 sm:p-4 border-r border-b border-[#222222] bg-[#0c0c0c] hover:bg-[#141414] transition-all duration-300"
+            >
+              <!-- Avatar with GitHub Micro-Badge -->
+              <div class="relative shrink-0">
+                <div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-[#404040] to-[#1a1a1a] group-hover:from-[#ffffff] group-hover:to-[#737373] transition-all duration-300">
                   <img
                     src={person.avatar}
                     alt={person.username}
                     loading="lazy"
-                    width="26"
-                    height="26"
-                    class="w-6 h-6 rounded-full object-cover border border-[#333333] grayscale group-hover/chip:grayscale-0 transition-all"
+                    width="44"
+                    height="44"
+                    class="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 bg-[#171717]"
                   />
-                  <div class="flex items-center gap-1.5 text-xs">
-                    <span class="font-semibold text-[#e5e5e5] group-hover/chip:text-white">
-                      {person.name}
+                </div>
+                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#0a0a0a] border border-[#333333] group-hover:border-[#e5e5e5] flex items-center justify-center text-[#a3a3a3] group-hover:text-white transition-colors">
+                  <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Collaborator Details -->
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <p class="text-[13px] sm:text-sm font-bold text-[#e5e5e5] group-hover:text-white truncate transition-colors">
+                    {person.name}
+                  </p>
+                  <span class="font-mono text-[11px] text-[#525252] group-hover:text-[#ffffff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
+                    &nearr;
+                  </span>
+                </div>
+                <p class="text-[11px] font-mono text-[#8a8a8a] group-hover:text-[#bdbdbd] truncate transition-colors">
+                  @{person.username}
+                </p>
+                <div class="mt-1.5 flex items-center gap-1.5 font-mono text-[10px]">
+                  <span class="px-1.5 py-0.5 rounded bg-[#141414] border border-[#262626] text-[#a3a3a3] group-hover:border-[#525252] group-hover:text-[#e5e5e5] transition-colors">
+                    {person.projectCode}
+                  </span>
+                  <span class="text-[#666666] truncate">{person.projectRepo}</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Subheader Divider for Shared Projects -->
+    <div class="flex items-center gap-3 mb-4 font-mono text-[11px] text-[#737373]">
+      <span class="uppercase tracking-widest text-[#a3a3a3]">SHARED_REPOSITORIES</span>
+      <span class="flex-1 h-px bg-gradient-to-r from-[#262626] via-[#262626]/60 to-transparent"></span>
+      <span>[{collabProjects.length} ACTIVE LOGS]</span>
+    </div>
+
+    <!-- ==============================================================
+         PART 2: ARCHITECTURAL MEDIUM-COMPACT COLLAB PROJECT CARDS
+         3-Col Grid on Desktop (CLB-01 2-col + CLB-02 1-col, then 3x 1-col)
+         ============================================================== -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+      {collabProjects.map((project, index) => {
+        const peerUsersCsv = project.collaborators.map((c) => c.username).join(',');
+
+        return (
+          <article
+            data-collab-project={project.code}
+            data-collab-peers={peerUsersCsv}
+            class={`collab-project-card spotlight-card group relative rounded-xl border border-[#262626] bg-[#101010] hover:border-[#a3a3a3]/60 overflow-hidden flex flex-col justify-between transition-all duration-300 reveal velocity-skew ${
+              project.featured ? 'md:col-span-2 lg:col-span-2' : ''
+            }`}
+            style={`--reveal-delay: ${(index % 3) * 70}ms;`}
+          >
+            <!-- 1. Architectural Terminal Top Bar -->
+            <div>
+              <div class="px-4 py-2.5 border-b border-[#222222] bg-[#090909] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <!-- Git Merge Icon -->
+                  <svg class="w-3.5 h-3.5 text-[#a3a3a3] group-hover:text-white transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.9">
+                    <circle cx="6" cy="6" r="2.5" />
+                    <circle cx="6" cy="18" r="2.5" />
+                    <circle cx="18" cy="12" r="2.5" />
+                    <path stroke-linecap="round" d="M6 8.5v7M8.5 6c4.5 0 4.5 6 7 6" />
+                  </svg>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#141414] border border-[#2a2a2a] text-[#e5e5e5] font-semibold">
+                    {project.code}
+                  </span>
+                  <span class="text-[11px] font-mono text-[#737373]">{project.year}</span>
+                  <span class="hidden sm:inline text-[#333333]">&bull;</span>
+                  <span class="hidden sm:inline text-[10px] font-mono text-[#8a8a8a] uppercase tracking-wider truncate">
+                    {project.category}
+                  </span>
+                </div>
+
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#121212] border border-[#262626] hover:border-[#e5e5e5] hover:bg-[#1b1b1b] text-[11px] font-mono text-[#d4d4d4] hover:text-white transition-all shrink-0"
+                  title={`Buka ${project.repoFullName} di GitHub`}
+                >
+                  <span class="truncate max-w-[130px]">{project.repoName}</span>
+                  <span class="text-[#737373] group-hover:text-[#e5e5e5]">&nearr;</span>
+                </a>
+              </div>
+
+              <!-- 2. Compact Body Content with Subtle Dot-Matrix Top Wash -->
+              <div class="p-4 sm:p-5 relative">
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-16 dot-matrix-bg opacity-35 [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+
+                <div class="relative z-10">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-[#737373]">
+                      {project.scope}
                     </span>
-                    <span class="font-mono text-[11px] text-[#737373] group-hover/chip:text-[#a3a3a3]">
-                      @{person.username}
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono text-[#666666]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#737373] group-hover:bg-[#e5e5e5] transition-colors"></span>
+                      {project.branch}
                     </span>
                   </div>
-                </a>
-              ))}
+
+                  <h3 class="text-base lg:text-[17px] font-bold text-[#e5e5e5] group-hover:text-white transition-colors leading-snug mb-1.5">
+                    {project.title}
+                  </h3>
+
+                  <p class="text-xs sm:text-[13px] text-[#9e9e9e] leading-relaxed line-clamp-2 mb-3.5">
+                    {project.description}
+                  </p>
+
+                  <!-- Tech Stack Pills -->
+                  <div class="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#090909] text-[#a3a3a3] border border-[#242424] group-hover:border-[#333333] transition-colors">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
+
+            <!-- 3. Bottom Collaborator Dock -->
+            <div class="px-4 sm:px-5 py-3 border-t border-[#222222] bg-[#0b0b0b]/90">
+              <div class="flex items-center justify-between gap-3 mb-2.5">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-[#737373]">
+                  {project.collaborators.length > 1
+                    ? `Collaborated With (${project.collaborators.length})`
+                    : 'Collaborated With'}
+                </span>
+
+                <div class="flex -space-x-1.5 group-hover:space-x-0.5 transition-all duration-300">
+                  <img
+                    src="https://avatars.githubusercontent.com/u/188300908?v=4"
+                    alt="Hilmi-Vaskrona"
+                    title="@Hilmi-Vaskrona"
+                    loading="lazy"
+                    width="20"
+                    height="20"
+                    class="w-5 h-5 rounded-full border border-[#0a0a0a] ring-1 ring-[#525252] object-cover grayscale"
+                  />
+                  {project.collaborators.map((c) => (
+                    <img
+                      src={c.avatar}
+                      alt={c.username}
+                      title={`@${c.username}`}
+                      loading="lazy"
+                      width="20"
+                      height="20"
+                      class="w-5 h-5 rounded-full border border-[#0a0a0a] ring-1 ring-[#3f3f46] object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <!-- Clickable Collaborator Chips -->
+              <div class="flex flex-wrap gap-1.5">
+                {project.collaborators.map((person) => (
+                  <a
+                    href={person.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-chip-user={person.username}
+                    class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-full bg-[#121212] border border-[#262626] hover:border-[#e5e5e5] hover:bg-[#1a1a1a] transition-all duration-200 group/chip"
+                  >
+                    <img
+                      src={person.avatar}
+                      alt={person.username}
+                      loading="lazy"
+                      width="18"
+                      height="18"
+                      class="w-4 h-4 rounded-full object-cover border border-[#333333] grayscale group-hover/chip:grayscale-0 transition-all"
+                    />
+                    <span class="text-[11px] font-medium text-[#e5e5e5] group-hover/chip:text-white">
+                      {person.name}
+                    </span>
+                    <span class="font-mono text-[10px] text-[#737373] group-hover/chip:text-[#bdbdbd]">
+                      @{person.username}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
+
+<style>
+  /* Cross-highlight glow state between Collaborator Matrix & Project Cards */
+  .collab-peer-card.is-linked {
+    background-color: #191919;
+    border-color: rgba(229, 229, 229, 0.55);
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.05);
+  }
+  .collab-peer-card.is-linked img {
+    filter: grayscale(0%);
+  }
+
+  .collab-project-card.is-linked {
+    border-color: rgba(229, 229, 229, 0.75);
+    box-shadow:
+      0 0 0 1px rgba(229, 229, 229, 0.2),
+      0 14px 34px -10px rgba(0, 0, 0, 0.85),
+      0 0 28px rgba(229, 229, 229, 0.08);
+    transform: translateY(-2px);
+  }
+</style>
+
+<script>
+  // Bidirectional hover trace between Collaborator Roster and Project Cards
+  const peerCards = document.querySelectorAll<HTMLElement>('.collab-peer-card');
+  const projectCards = document.querySelectorAll<HTMLElement>('.collab-project-card');
+
+  function clearCollabHighlights() {
+    peerCards.forEach((el) => el.classList.remove('is-linked'));
+    projectCards.forEach((el) => el.classList.remove('is-linked'));
+  }
+
+  peerCards.forEach((peerEl) => {
+    peerEl.addEventListener('mouseenter', () => {
+      clearCollabHighlights();
+      const targetCode = peerEl.dataset.collabTargetProject;
+      if (!targetCode) return;
+      projectCards.forEach((projEl) => {
+        if (projEl.dataset.collabProject === targetCode) {
+          projEl.classList.add('is-linked');
+        }
+      });
+    });
+    peerEl.addEventListener('mouseleave', clearCollabHighlights);
+  });
+
+  projectCards.forEach((projEl) => {
+    projEl.addEventListener('mouseenter', () => {
+      clearCollabHighlights();
+      const peers = (projEl.dataset.collabPeers || '').split(',').filter(Boolean);
+      peerCards.forEach((peerEl) => {
+        if (peerEl.dataset.collabPeer && peers.includes(peerEl.dataset.collabPeer)) {
+          peerEl.classList.add('is-linked');
+        }
+      });
+    });
+    projEl.addEventListener('mouseleave', clearCollabHighlights);
+  });
+</script>
