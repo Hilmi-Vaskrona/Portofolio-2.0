@@ -2,12 +2,13 @@
 interface PortfolioProject {
   id: string;
   title: string;
-  category: 'web' | 'design';
+  category: 'web' | 'mobile' | 'design';
   description: string;
   tech: string[];
   thumbnail: string;
   liveUrl?: string;
   repoUrl?: string;
+  backendRepoUrl?: string;
   figmaUrl?: string;
 }
 
@@ -104,6 +105,62 @@ const projects: PortfolioProject[] = [
   },
   {
     id: 'PRJ-10',
+    title: 'Vokasi Web Portal',
+    category: 'web',
+    description: 'Portal dan landing page interaktif Vokasi hasil kolaborasi tim 5 developer dengan animasi modern dan CKEditor.',
+    tech: ['React', 'TypeScript', 'GSAP', 'Framer Motion', 'TanStack Query'],
+    thumbnail: '/portfolio/vokasi-lp.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/vokasi_lp',
+  },
+  {
+    id: 'PRJ-11',
+    title: 'AI Chatbot Fullstack',
+    category: 'web',
+    description: 'Aplikasi chatbot AI fullstack dengan tampilan markdown di Next.js dan backend NestJS terintegrasi Groq SDK.',
+    tech: ['Next.js', 'NestJS', 'Groq AI', 'TypeScript'],
+    thumbnail: '/portfolio/ai-chatbot.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/chatbot-frontend',
+    backendRepoUrl: 'https://github.com/Hilmi-Vaskrona/chatbot-backend',
+  },
+  {
+    id: 'PRJ-12',
+    title: 'Learning Management System',
+    category: 'web',
+    description: 'Platform LMS fullstack untuk pengelolaan materi dan aktivitas belajar menggunakan Next.js, NestJS, dan Firebase.',
+    tech: ['Next.js', 'NestJS', 'Firebase', 'TypeScript'],
+    thumbnail: '/portfolio/lms-platform.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/Frontend-LMS',
+    backendRepoUrl: 'https://github.com/Hilmi-Vaskrona/Backend-LMS',
+  },
+  {
+    id: 'PRJ-13',
+    title: 'CMS Admin Panel',
+    category: 'web',
+    description: 'Dashboard manajemen konten berbasis Next.js dengan rich-text editor (CKEditor & Tiptap), animasi, dan tata letak masonry.',
+    tech: ['Next.js', 'CKEditor 5', 'Tiptap', 'TanStack Query'],
+    thumbnail: '/portfolio/cms-panel.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/cms-panel',
+  },
+  {
+    id: 'PRJ-14',
+    title: 'EduMarket Mobile App',
+    category: 'mobile',
+    description: 'Aplikasi mobile marketplace edukasi bergaya glassmorphism dengan Firebase Auth, Google Sign-In, dan Cloud Firestore.',
+    tech: ['Flutter', 'Dart', 'Firebase', 'GoRouter'],
+    thumbnail: '/portfolio/edu-market.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/edu-market',
+  },
+  {
+    id: 'PRJ-15',
+    title: 'SMK Product App',
+    category: 'mobile',
+    description: 'Aplikasi mobile katalog produk SMK berbasis Flutter dengan navigasi GoRouter, secure storage, dan integrasi REST API.',
+    tech: ['Flutter', 'Dart', 'Provider', 'REST API'],
+    thumbnail: '/portfolio/smk-product-app.webp',
+    repoUrl: 'https://github.com/Hilmi-Vaskrona/smk_product_app',
+  },
+  {
+    id: 'PRJ-16',
     title: 'SMK MQ Landing Page',
     category: 'design',
     description: 'Desain antarmuka landing page modern untuk institusi pendidikan SMK Madinatul Quran di Figma.',
@@ -112,16 +169,16 @@ const projects: PortfolioProject[] = [
     figmaUrl: 'https://www.figma.com/design/UVDsCYnVDK9uHXFbTEYOjC/SMK-MADINATULQURAN?node-id=1-2&t=n9lmBwfSSO1ozUZT-1',
   },
   {
-    id: 'PRJ-11',
+    id: 'PRJ-17',
     title: 'Bali.Tour UI/UX Design',
     category: 'design',
-    description: ' Eksplorasi desain landing page agen perjalanan wisata Bali dengan tata letak visual imersif.',
+    description: 'Eksplorasi desain landing page agen perjalanan wisata Bali dengan tata letak visual imersif.',
     tech: ['Figma', 'UI/UX', 'Travel Web'],
     thumbnail: '/portfolio/figma-bali-tour.webp',
     figmaUrl: 'https://www.figma.com/design/TAdO3TFapzpjgDLzrZabOt/Bali.Tour?node-id=0-1&t=pe2EeXb9nSLmH7Oc-1',
   },
   {
-    id: 'PRJ-12',
+    id: 'PRJ-18',
     title: 'Nostalgic Game Retro (NGR)',
     category: 'design',
     description: 'Desain multi-screen platform distribusi dan toko game digital bertema gelap modern.',
@@ -130,7 +187,7 @@ const projects: PortfolioProject[] = [
     figmaUrl: 'https://www.figma.com/design/XxkvYdkuLQ1cQme1CX9hTT/Nonstalgic-Game-Retro--NGR-?node-id=0-1&t=G8uGdgj9Jb1UuzF1-1',
   },
   {
-    id: 'PRJ-13',
+    id: 'PRJ-19',
     title: 'Bukalapak App Redesign',
     category: 'design',
     description: 'Studi kasus redesign tampilan antarmuka pengguna aplikasi mobile e-commerce Bukalapak.',
@@ -141,11 +198,17 @@ const projects: PortfolioProject[] = [
 ];
 
 const webCount = projects.filter((p) => p.category === 'web').length;
+const mobileCount = projects.filter((p) => p.category === 'mobile').length;
 const designCount = projects.filter((p) => p.category === 'design').length;
 
 function formatHostname(url?: string): string {
   if (!url) return '';
   return url.replace(/^https?:\/\//, '');
+}
+
+function formatRepoPath(url?: string): string {
+  if (!url) return '';
+  return url.replace(/^https?:\/\/github\.com\//, '');
 }
 ---
 
@@ -153,14 +216,14 @@ function formatHostname(url?: string): string {
   <!-- Chanhdai Section Header Bar -->
   <div class="border-b border-[#262626] px-6 py-3 flex items-center justify-between text-xs font-mono text-[#525252] bg-[#0a0a0a]">
     <span>SEC // 07 &mdash; SELECTED WORKS</span>
-    <span>[ PROJECTS_REGISTRY // VERCEL &amp; FIGMA ]</span>
+    <span>[ PROJECTS_REGISTRY // WEB &bull; MOBILE &bull; FIGMA ]</span>
   </div>
 
   <!-- JackieZhang Kinetic Scroll Marquee Background -->
   <div class="pointer-events-none select-none overflow-hidden py-4 border-b border-[#262626]/60 bg-[#0d0d0d]">
     <div class="scroll-marquee-track whitespace-nowrap font-display text-3xl sm:text-5xl font-black tracking-widest text-[#1a1a1a] uppercase" data-marquee-speed="0.22">
-      <span>SELECTED PORTFOLIO &bull; LIVE VERCEL DEPLOYMENTS &bull; INTERACTIVE FIGMA EMBEDS &bull; </span>
-      <span>SELECTED PORTFOLIO &bull; LIVE VERCEL DEPLOYMENTS &bull; INTERACTIVE FIGMA EMBEDS &bull; </span>
+      <span>SELECTED PORTFOLIO &bull; WEB &amp; FULLSTACK &bull; FLUTTER APPS &bull; FIGMA DESIGN &bull; </span>
+      <span>SELECTED PORTFOLIO &bull; WEB &amp; FULLSTACK &bull; FLUTTER APPS &bull; FIGMA DESIGN &bull; </span>
     </div>
   </div>
 
@@ -180,10 +243,13 @@ function formatHostname(url?: string): string {
           All ({projects.length})
         </button>
         <button class="filter-btn px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="web">
-          Web &bull; Vercel ({webCount})
+          Web ({webCount})
+        </button>
+        <button class="filter-btn px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="mobile">
+          Mobile ({mobileCount})
         </button>
         <button class="filter-btn px-4 sm:px-5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-transparent text-[#a3a3a3] hover:text-[#e5e5e5] transition-all duration-300 cursor-pointer" data-filter="design">
-          Design &bull; Figma ({designCount})
+          Design ({designCount})
         </button>
       </div>
     </div>
@@ -193,7 +259,9 @@ function formatHostname(url?: string): string {
       {projects.map((project, i) => {
         const isLiveWeb = project.category === 'web' && Boolean(project.liveUrl);
         const isFigmaDesign = project.category === 'design' && Boolean(project.figmaUrl);
+        const isRepoOnly = !isLiveWeb && !isFigmaDesign;
         const hostLabel = formatHostname(project.liveUrl);
+        const repoLabel = formatRepoPath(project.repoUrl);
 
         return (
           <article
@@ -210,13 +278,28 @@ function formatHostname(url?: string): string {
                     <span class="w-1.5 h-1.5 rounded-full bg-[#e5e5e5] shadow-[0_0_6px_#ffffff]"></span>
                     <span>LIVE &bull; VERCEL</span>
                   </span>
-                ) : (
+                ) : isFigmaDesign ? (
                   <span class="inline-flex items-center gap-1.5 text-[#d4d4d4]">
                     <svg class="w-3 h-3 text-[#e5e5e5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M9 4h3v5H9a2.5 2.5 0 010-5zM12 4h3a2.5 2.5 0 010 5h-3V4zM9 9h3v5H9a2.5 2.5 0 010-5zM9 14h3v2.5A2.5 2.5 0 119 14z" />
                       <circle cx="14.5" cy="11.5" r="2.5" />
                     </svg>
                     <span>FIGMA EMBED</span>
+                  </span>
+                ) : project.category === 'mobile' ? (
+                  <span class="inline-flex items-center gap-1.5 text-[#d4d4d4]">
+                    <svg class="w-3 h-3 text-[#e5e5e5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round" />
+                    </svg>
+                    <span>FLUTTER &bull; GITHUB</span>
+                  </span>
+                ) : (
+                  <span class="inline-flex items-center gap-1.5 text-[#d4d4d4]">
+                    <svg class="w-3 h-3 fill-current text-[#e5e5e5]" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>SOURCE &bull; GITHUB</span>
                   </span>
                 )}
               </div>
@@ -259,7 +342,7 @@ function formatHostname(url?: string): string {
                     </span>
                   </div>
                 </a>
-              ) : (
+              ) : isFigmaDesign ? (
                 <button
                   type="button"
                   data-open-figma={project.figmaUrl}
@@ -298,21 +381,49 @@ function formatHostname(url?: string): string {
                     </span>
                   </div>
                 </button>
+              ) : (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="aspect-[16/9] bg-[#0a0a0a] relative overflow-hidden border-b border-[#262626] block"
+                  aria-label={`Buka repositori GitHub ${project.title}`}
+                >
+                  <img
+                    src={project.thumbnail}
+                    alt={`Preview proyek ${project.title}`}
+                    loading="lazy"
+                    width="960"
+                    height="540"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <!-- Subtle Top & Bottom Vignette -->
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/75 opacity-85 group-hover:opacity-65 transition-opacity duration-300"></div>
+
+                  <!-- Top-Left Repo Pill -->
+                  <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0a0a0a]/85 backdrop-blur-md border border-[#333333] font-mono text-[10px] text-[#e5e5e5] max-w-[85%] truncate">
+                      <svg class="w-2.5 h-2.5 fill-current text-[#ffffff] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                      <span class="truncate">{repoLabel}</span>
+                    </span>
+                  </div>
+
+                  <!-- Bottom-Right Repo CTA -->
+                  <div class="absolute bottom-3 right-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#404040] bg-[#0d0d0d]/90 backdrop-blur-md text-[11px] font-mono text-[#e5e5e5] group-hover:border-[#ffffff] group-hover:bg-[#ffffff] group-hover:text-[#0a0a0a] font-semibold transition-all duration-300 shadow-lg">
+                      <span>View Repo</span>
+                      <span>&nearr;</span>
+                    </span>
+                  </div>
+                </a>
               )}
 
               <!-- Card Text Body -->
               <div class="p-5 sm:p-6 pb-4 relative z-10">
                 <div class="flex items-start justify-between gap-2">
-                  {isLiveWeb ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-lg font-bold text-[#e5e5e5] group-hover:text-white hover:underline underline-offset-4 transition-colors"
-                    >
-                      {project.title}
-                    </a>
-                  ) : (
+                  {isFigmaDesign ? (
                     <button
                       type="button"
                       data-open-figma={project.figmaUrl}
@@ -322,6 +433,15 @@ function formatHostname(url?: string): string {
                     >
                       {project.title}
                     </button>
+                  ) : (
+                    <a
+                      href={isLiveWeb ? project.liveUrl : project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-lg font-bold text-[#e5e5e5] group-hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
+                      {project.title}
+                    </a>
                   )}
                 </div>
                 <p class="text-sm text-[#a3a3a3] mt-2 leading-relaxed">{project.description}</p>
@@ -388,6 +508,45 @@ function formatHostname(url?: string): string {
                     <span>Embed</span>
                     <span>&#10530;</span>
                   </button>
+                </div>
+              )}
+
+              {isRepoOnly && (
+                <div class="flex items-center gap-1.5 ml-auto">
+                  {project.backendRepoUrl ? (
+                    <>
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Frontend Repo"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#333333] bg-[#161616] hover:border-[#e5e5e5] hover:bg-[#e5e5e5] text-[11px] font-mono text-[#e5e5e5] hover:text-[#0a0a0a] font-medium transition-all"
+                      >
+                        <span>FE</span>
+                        <span>&nearr;</span>
+                      </a>
+                      <a
+                        href={project.backendRepoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Backend Repo"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#333333] bg-[#161616] hover:border-[#e5e5e5] hover:bg-[#e5e5e5] text-[11px] font-mono text-[#e5e5e5] hover:text-[#0a0a0a] font-medium transition-all"
+                      >
+                        <span>BE</span>
+                        <span>&nearr;</span>
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#333333] bg-[#161616] hover:border-[#e5e5e5] hover:bg-[#e5e5e5] text-[11px] font-mono text-[#e5e5e5] hover:text-[#0a0a0a] font-medium transition-all"
+                    >
+                      <span>GitHub</span>
+                      <span>&nearr;</span>
+                    </a>
+                  )}
                 </div>
               )}
             </div>
