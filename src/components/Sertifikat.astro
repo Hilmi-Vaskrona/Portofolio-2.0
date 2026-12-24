@@ -1,13 +1,69 @@
 ---
 const certificates = [
-  { id: 'CRT-01', title: 'Sertifikat 1', issuer: 'Penerbit', date: '2024', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-1.webp' },
-  { id: 'CRT-02', title: 'Sertifikat 2', issuer: 'Penerbit', date: '2024', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-2.webp' },
-  { id: 'CRT-03', title: 'Sertifikat 3', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-3.webp' },
-  { id: 'CRT-04', title: 'Sertifikat 4', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-4.webp' },
-  { id: 'CRT-05', title: 'Sertifikat 5', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-5.webp' },
-  { id: 'CRT-06', title: 'Sertifikat 6', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-6.webp' },
-  { id: 'CRT-07', title: 'Sertifikat 7', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-7.webp' },
-  { id: 'CRT-08', title: 'Sertifikat 8', issuer: 'Penerbit', date: '2025', description: 'Sertifikat kompetensi.', image: '/sertifikat/sertifikat-8.webp' },
+  {
+    id: 'CRT-01',
+    title: 'Belajar Dasar Pemrograman Web',
+    issuer: 'Dicoding Indonesia',
+    date: 'Okt 2024',
+    description: 'Kelulusan kompetensi dasar HTML, CSS, dan layout web responsif.',
+    image: '/sertifikat/sertifikat-1.webp',
+  },
+  {
+    id: 'CRT-02',
+    title: 'Belajar Dasar Pemrograman JavaScript',
+    issuer: 'Dicoding Indonesia',
+    date: 'Okt 2024',
+    description: 'Kelulusan fundamental JavaScript, logika program, dan struktur data.',
+    image: '/sertifikat/sertifikat-2.webp',
+  },
+  {
+    id: 'CRT-03',
+    title: 'Implementasi dan Simulasi AI & IoT di Lingkungan Sekitar',
+    issuer: 'Telkom CorpU · myDigiLearn',
+    date: 'Sep 2025',
+    description: 'Live event praktik simulasi dan penerapan AI serta IoT.',
+    image: '/sertifikat/sertifikat-3.webp',
+  },
+  {
+    id: 'CRT-04',
+    title: 'Mengenal AI & IoT di Kehidupan Nyata',
+    issuer: 'Telkom CorpU · myDigiLearn',
+    date: 'Sep 2025',
+    description: 'Pembelajaran konsep dan pemanfaatan AI & IoT sehari-hari.',
+    image: '/sertifikat/sertifikat-4.webp',
+  },
+  {
+    id: 'CRT-05',
+    title: 'Google I/O Extended Bogor: Explore The Future Tech',
+    issuer: 'GDG Bogor',
+    date: '2025',
+    description: 'Partisipasi seminar teknologi masa depan bersama Google Developer Group.',
+    image: '/sertifikat/sertifikat-5.webp',
+  },
+  {
+    id: 'CRT-06',
+    title: 'Global Student Certificate: Explore Cultures',
+    issuer: 'Class2Class.org',
+    date: 'Okt 2025',
+    description: 'Pertukaran budaya internasional lewat proyek kolaborasi lintas negara.',
+    image: '/sertifikat/sertifikat-6.webp',
+  },
+  {
+    id: 'CRT-07',
+    title: 'Global Student Certificate: Create Solutions',
+    issuer: 'Class2Class.org',
+    date: 'Okt 2025',
+    description: 'Kolaborasi siswa internasional merancang solusi literasi komunitas.',
+    image: '/sertifikat/sertifikat-7.webp',
+  },
+  {
+    id: 'CRT-08',
+    title: '7th Grand General Assembly — DISEC Delegate',
+    issuer: 'UI MUN Club',
+    date: '2025',
+    description: 'Delegasi Norwegia di komite DISEC membahas teknologi baru dalam konflik.',
+    image: '/sertifikat/sertifikat-8.webp',
+  },
 ];
 ---
 
@@ -57,10 +113,10 @@ const certificates = [
             </div>
           </div>
 
-          <div class="p-6 relative z-10">
-            <h3 class="text-lg font-bold text-[#e5e5e5] group-hover:text-white transition-colors">{cert.title}</h3>
+          <div class="p-5 relative z-10">
+            <h3 class="text-base lg:text-[17px] font-bold text-[#e5e5e5] group-hover:text-white leading-snug transition-colors">{cert.title}</h3>
             <p class="text-xs font-mono text-[#a3a3a3]/70 mt-1">{cert.issuer} &middot; {cert.date}</p>
-            <p class="text-sm text-[#a3a3a3] mt-2 leading-relaxed">{cert.description}</p>
+            <p class="text-xs sm:text-[13px] text-[#a3a3a3] mt-2 leading-relaxed">{cert.description}</p>
           </div>
         </div>
       ))}

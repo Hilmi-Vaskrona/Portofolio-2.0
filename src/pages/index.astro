@@ -12,6 +12,7 @@ import Portfolio from '../components/Portfolio.astro';
 import Sertifikat from '../components/Sertifikat.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 ---
 
@@ -104,41 +105,66 @@ import '../styles/global.css';
     import Lenis from 'lenis';
     import { animate } from 'animejs';
 
-    // 1. Lenis Smooth Mouse-Wheel Scroll (frame-rate-independent lerp) + JackieZhang Scroll Marquee Scrubbing
+    // 1. Lenis Smooth Mouse-Wheel Scroll (autoRaf + anchor handling) + Visible-Only Marquee Scrubbing
     const lenis = new Lenis({
-      lerp: 0.09,
+      autoRaf: true,
+      lerp: 0.085,
       smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
+      anchors: { offset: -64 },
     });
 
-    const marqueeTracks = document.querySelectorAll('.scroll-marquee-track');
-    const parallaxNodes = document.querySelectorAll('[data-scroll-speed]');
+    const marqueeItems = Array.from(document.querySelectorAll('.scroll-marquee-track')).map((node) => {
+      const el = node as HTMLElement;
+      return {
+        el,
+        speed: parseFloat(el.dataset.marqueeSpeed || '0.15'),
+      };
+    });
+    const visibleMarquees = new Set<(typeof marqueeItems)[number]>();
+    const marqueeByEl = new Map(marqueeItems.map((item) => [item.el, item]));
+
+    const marqueeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const item = marqueeByEl.get(entry.target as HTMLElement);
+          if (!item) return;
+          if (entry.isIntersecting) {
+            visibleMarquees.add(item);
+          } else {
+            visibleMarquees.delete(item);
+          }
+        });
+      },
+      { rootMargin: '120px 0px' }
+    );
+    marqueeItems.forEach((item) => marqueeObserver.observe(item.el));
+
+    const parallaxItems = Array.from(document.querySelectorAll('[data-scroll-speed]')).map((node) => {
+      const el = node as HTMLElement;
+      return {
+        el,
+        speed: parseFloat(el.dataset.scrollSpeed || '0.1'),
+      };
+    });
 
     lenis.on('scroll', (e: any) => {
       const scrollY = e.scroll ?? window.scrollY;
 
-      // JackieZhang horizontal scroll-linked marquee tracks (GPU translate3d only)
-      marqueeTracks.forEach((track) => {
-        const el = track as HTMLElement;
-        const speed = parseFloat(el.dataset.marqueeSpeed || '0.15');
+      // Update only visible horizontal scroll-linked marquee tracks (GPU translate3d only)
+      visibleMarquees.forEach(({ el, speed }) => {
         const offset = (scrollY * speed) % 600;
         el.style.transform = `translate3d(${(-offset).toFixed(1)}px, 0, 0)`;
       });
 
       // Parallax background orbs (skip Hero off-screen updates once scrolled past Hero)
       if (scrollY <= window.innerHeight * 1.3) {
-        parallaxNodes.forEach((node) => {
-          const el = node as HTMLElement;
-          const speed = parseFloat(el.dataset.scrollSpeed || '0.1');
+        parallaxItems.forEach(({ el, speed }) => {
           el.style.transform = `translate3d(0, ${(scrollY * speed).toFixed(1)}px, 0)`;
         });
       }
     });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
 
     // Pause/resume Lenis during Vaskrona Rocket Cutscene (kept identical to original)
     window.addEventListener('vaskrona:cutscene-lock', (e: any) => {
@@ -281,7 +307,7 @@ import '../styles/global.css';
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
       );
 
       reveals.forEach(function (el) {

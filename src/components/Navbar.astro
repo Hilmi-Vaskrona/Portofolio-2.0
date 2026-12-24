@@ -93,11 +93,15 @@ const navLinks = [
   const brandLink = document.getElementById('nav-brand-link');
 
   let collapseTimer: ReturnType<typeof setTimeout> | null = null;
+  let isScrolledState: boolean | null = null;
 
   // Update scrolled state: sticky bar at top -> morphing floating circle on scroll
   function handleNavScroll() {
     if (!navWrapper) return;
-    if (window.scrollY > 80) {
+    const scrolled = window.scrollY > 80;
+    if (scrolled === isScrolledState) return;
+    isScrolledState = scrolled;
+    if (scrolled) {
       navWrapper.classList.add('is-scrolled');
     } else {
       navWrapper.classList.remove('is-scrolled', 'is-expanded');
